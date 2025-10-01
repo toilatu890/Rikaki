@@ -1,0 +1,97 @@
+local localplr = game.Players.LocalPlayer
+local drag = nil
+pcall(function()
+    drag = loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Drag-UI-SUPPORTS-MOBILE-22790"))()
+end)
+if drag == nil then
+    drag = function(f)
+        if f then
+            f.Active = true
+            f.Draggable = true
+        end
+    end
+end
+
+local gui2 = Instance.new("ScreenGui")
+gui2.Name = ""
+for i=1,50 do
+    gui2.Name = gui2.Name..tostring(math.random(1,9))
+end
+gui2.ResetOnSpawn = false
+gui2.Parent = game.CoreGui
+
+local mainframe2 = Instance.new("TextLabel")
+mainframe2.BackgroundColor3 = Color3.fromRGB(50,50,50)
+mainframe2.BorderColor3 = Color3.fromRGB(255,255,255)
+mainframe2.Size = UDim2.new(.1,0,.05,0)
+mainframe2.Position = UDim2.new(.45,0,.475,0)
+drag(mainframe2)
+mainframe2.Text = "Made By 2AreYouMental110"
+mainframe2.TextScaled = true
+mainframe2.TextColor3 = Color3.fromRGB(255,255,255)
+
+local textbutton2 = Instance.new("TextButton")
+textbutton2.Position = UDim2.new(0,0,1,0)
+textbutton2.Size = UDim2.new(1,0,2,0)
+textbutton2.Text = "Kill All (requires glove to be ingame)"
+textbutton2.TextScaled = true
+textbutton2.TextColor3 = Color3.fromRGB(255,255,255)
+textbutton2.BackgroundColor3 = Color3.fromRGB(50,50,50)
+textbutton2.BorderColor3 = Color3.fromRGB(255,255,255)
+textbutton2.Parent = mainframe2
+
+local function getglove()
+	for i,v in pairs(game.Players:GetPlayers()) do
+		if v.Character then
+			for i,v in pairs(v.Character:GetChildren()) do
+				if v:IsA("Tool") and (string.find(v.Name:lower(),"glove") or string.find(v.Name:lower(),"slap")) and v:FindFirstChild("FlightSpeed") and v:FindFirstChild("Power") and v:FindFirstChild("Event") then
+					return v,v.Event
+				end
+			end
+		end
+		if v:FindFirstChild("Backpack") then
+			for i,v in pairs(v.Backpack:GetChildren()) do
+				if v:IsA("Tool") and (string.find(v.Name:lower(),"glove") or string.find(v.Name:lower(),"slap")) and v:FindFirstChild("FlightSpeed") and v:FindFirstChild("Power") and v:FindFirstChild("Event") then
+					return v,v.Event
+				end
+			end
+		end
+	end
+	for i,v in pairs(game.ReplicatedStorage:GetDescendants()) do
+		if v:IsA("Tool") and (string.find(v.Name:lower(),"glove") or string.find(v.Name:lower(),"slap")) and v:FindFirstChild("FlightSpeed") and v:FindFirstChild("Power") and v:FindFirstChild("Event") then
+			return v,v.Event
+		end
+	end
+end
+
+textbutton2.MouseButton1Click:Connect(function()
+	local glove,event = getglove()
+	if event then
+		for i,v in pairs(game.Players:GetPlayers()) do
+			if v ~= localplr and v.Character then
+				event:FireServer("slash",v.Character,Vector3.new(0,-tonumber("inf"),0))
+			end
+		end
+	end
+end)
+
+local textbutton3 = Instance.new("TextButton")
+textbutton3.Position = UDim2.new(0,0,3,0)
+textbutton3.Size = UDim2.new(1,0,2,0)
+textbutton3.Text = "Fling All (requires glove to be ingame)"
+textbutton3.TextScaled = true
+textbutton3.TextColor3 = Color3.fromRGB(255,255,255)
+textbutton3.BackgroundColor3 = Color3.fromRGB(50,50,50)
+textbutton3.BorderColor3 = Color3.fromRGB(255,255,255)
+textbutton3.Parent = mainframe2
+
+textbutton3.MouseButton1Click:Connect(function()
+	local glove,event = getglove()
+	if event then
+		for i,v in pairs(game.Players:GetPlayers()) do
+			if v ~= localplr and v.Character then
+				event:FireServer("slash",v.Character,Vector3.new(0,tonumber("inf"),0))
+			end
+		end
+	end
+end)
